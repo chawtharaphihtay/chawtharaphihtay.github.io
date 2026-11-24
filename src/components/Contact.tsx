@@ -7,7 +7,7 @@ const links = [
   { label: "Phone", value: personal.phone, href: `tel:${personal.phone}` },
   { label: "GitHub", value: "github.com", href: socials.github },
   // { label: "LinkedIn", value: "linkedin.com", href: socials.linkedin },
-  { label: "Résumé", value: "Download PDF", href: personal.resumeUrl },
+  { label: "Résumé", value: "View PDF", href: personal.resumeUrl },
 ];
 
 export function Contact() {
@@ -33,12 +33,13 @@ export function Contact() {
         <Reveal delay={0.1}>
           <a
             href={socials.email}
-            className="group mt-12 inline-flex items-baseline gap-3 break-all font-display text-2xl sm:text-4xl border-b border-ink pb-2 hover:text-accent hover:border-accent transition-colors"
+            className="group mt-12 inline-flex items-baseline gap-3 max-w-full font-display text-2xl sm:text-4xl border-b border-ink pb-2 hover:text-accent hover:border-accent transition-colors"
           >
-            {personal.email}
+            <span className="min-w-0 [overflow-wrap:anywhere]">{personal.email}</span>
             <ArrowUpRight
+              aria-hidden="true"
               size={22}
-              className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+              className="shrink-0 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
             />
           </a>
         </Reveal>
@@ -51,16 +52,16 @@ export function Contact() {
                 href={l.href}
                 target={l.href.startsWith("http") || l.href.startsWith('/resume') ? "_blank" : undefined}
                 rel={l.href.startsWith("http") ? "noreferrer" : undefined}
-                className="group flex flex-col gap-1 min-w-0"
+                className="group flex min-h-11 flex-col gap-1 min-w-0"
               >
                 <span className="font-mono text-[11px] uppercase tracking-wide text-ink-soft">
                   {l.label}
                 </span>
-                <span className="text-sm group-hover:text-accent transition-colors flex items-center gap-1 whitespace-nowrap">
-                  {l.value}
+                <span className="text-sm group-hover:text-accent transition-colors flex items-start gap-1">
+                  <span className="min-w-0 [overflow-wrap:anywhere]">{l.value}</span>
                   <ArrowUpRight
                     size={12}
-                    className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    className="mt-1 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   />
                 </span>
               </a>

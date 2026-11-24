@@ -11,9 +11,9 @@ export const personal = {
   email: "chawtharaphihtay462@gmail.com",
   phone: "+95 9971025162",
   tagline:
-    "I build full-stack web products and mobile apps with Laravel, React, and Next.js — then take them all the way to production.",
+    "I build web products with React, Next.js, and Laravel, and mobile apps with React Native.",
   heroStatement:
-    "Full-stack React and Laravel developer who ships production-ready web and mobile apps — from first commit to deployment.",
+    "I build web products with React, Next.js, and Laravel, and mobile apps with React Native.",
   resumeUrl: "/resume/chaw-tharaphi-htay-resume.pdf",
   availability: "Open to new opportunities · 1 month notice",
 };
@@ -47,6 +47,9 @@ export type Project = {
   problem: string;
   solution: string;
   outcome: string;
+  contribution?: string;
+  collaboration?: string;
+  technicalDecisions?: string;
   tech: string[];
   links?: { label: string; href: string }[];
   mock: MockVariant;
@@ -55,19 +58,19 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: "shwemin",
-    name: "Medical Lab Info Site",
+    name: "Medical Laboratory Website",
     year: "2026 – Present",
     role: "Full-Stack Developer",
     description:
-      "A medical laboratory information website backed by a custom CMS, so lab staff can manage content and data without touching code.",
+      "A medical laboratory website with a CMS for services, health packages, and articles.",
     problem:
-      "The lab needed a public information site whose content could be updated by non-technical staff, without waiting on developers.",
+      "Make laboratory information easy to find and maintain.",
     solution:
-      "Built the site with Laravel and a CMS admin panel using Filament, paired with an Inertia.js + React frontend for the public pages.",
+      "Developed the website and CMS using Laravel, Filament, Inertia.js, and React.",
     outcome:
-      "A CMS-backed site where lab information stays accurate and current without developer involvement.",
+      "Staff can update website content through the admin panel.",
     tech: ["Laravel", "Filament", "Inertia.js", "React", "MySQL"],
-    links: [],
+    links: [{ label: "Visit website", href: "https://shwemin.com/" }],
     mock: "medlab",
   },
   {
@@ -76,7 +79,7 @@ export const projects: Project[] = [
     year: "2024 – 2026",
     role: "React Native Developer",
     description:
-      "A React Native mobile app that turns one-time shoppers into repeat customers through rewards and engagement features.",
+      "A React Native mobile app with rewards tracking, promotions, and customer engagement features.",
     problem:
       "The business needed a way to keep customers coming back without building a native iOS and Android app from two separate codebases.",
     solution:
@@ -91,16 +94,16 @@ export const projects: Project[] = [
     id: "ecommerce-platform",
     name: "eCommerce Storefronts",
     year: "2024 — Present",
-    role: "Front-End & Deployment",
+    role: "Front-End Developer",
     description:
-      "Two production eCommerce websites built on Next.js App Router, from checkout flow to server deployment.",
+      "Two eCommerce storefronts built on Next.js App Router, including checkout flows and payment integration.",
     problem:
-      "The stores needed fast, SEO-friendly storefronts with reliable payment integration and a deployment process the team could repeat.",
+      "The stores needed SEO-friendly storefronts with clear shopping journeys and reliable payment integration.",
     solution:
       "Implemented the storefronts with Next.js App Router and Tailwind CSS, wired up payment integration.",
     outcome:
-      "Two live storefronts running in production, with a repeatable deploy process for future releases.",
-    tech: ["Next.js", "Tailwind CSS", "Payments", "Nginx"],
+      "Two storefronts with shopping and checkout interfaces, with production deployment handled by the infrastructure team.",
+    tech: ["Next.js", "Tailwind CSS", "Payments"],
     links: [],
     mock: "ecommerce",
   },

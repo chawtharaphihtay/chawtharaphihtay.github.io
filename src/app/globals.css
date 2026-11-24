@@ -7,15 +7,12 @@
   --ink-soft: #4c5875;
   --line: rgba(18, 20, 27, 0.12);
   --line-strong: rgba(18, 20, 27, 0.28);
-  --accent: #c98a25;
+  --accent: #8a5a18;
   --accent-soft: rgba(201, 138, 37, 0.14);
 
-  --font-display: var(--font-space-grotesk, "Space Grotesk"), "Avenir Next",
-    "Helvetica Neue", Arial, sans-serif;
-  --font-body: var(--font-inter, "Inter"), "Segoe UI", system-ui, -apple-system,
-    sans-serif;
-  --font-mono: var(--font-jetbrains-mono, "JetBrains Mono"), "SF Mono",
-    "Roboto Mono", ui-monospace, monospace;
+  --font-display: var(--font-space-grotesk), "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "SF Mono", "Roboto Mono", ui-monospace, monospace;
 }
 
 :root[data-theme="dark"] {
@@ -38,9 +35,9 @@
   --color-line-strong: var(--line-strong);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
-  --font-display: var(--font-display);
-  --font-body: var(--font-body);
-  --font-mono: var(--font-mono);
+  --font-display: var(--font-space-grotesk), "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "SF Mono", "Roboto Mono", ui-monospace, monospace;
 }
 
 * {
@@ -113,4 +110,29 @@ body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Keep anchor destinations clear of the fixed navigation. */
+section[id], main[id] { scroll-margin-top: 7rem; }
+
+/* Retain the original soft menu entrance while the native dialog manages focus. */
+.mobile-navigation {
+  opacity: 0;
+  transition: opacity 0.2s ease, display 0.2s allow-discrete, overlay 0.2s allow-discrete;
+}
+.mobile-navigation[open] { opacity: 1; }
+@starting-style { .mobile-navigation[open] { opacity: 0; } }
+@keyframes menu-link-enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.mobile-navigation[open] nav a { animation: menu-link-enter 0.3s ease both; }
+.mobile-navigation[open] nav a:nth-child(2) { animation-delay: 0.05s; }
+.mobile-navigation[open] nav a:nth-child(3) { animation-delay: 0.1s; }
+.mobile-navigation[open] nav a:nth-child(4) { animation-delay: 0.15s; }
+.mobile-navigation[open] nav a:nth-child(5) { animation-delay: 0.2s; }
+.mobile-navigation[open] nav a:nth-child(6) { animation-delay: 0.25s; }
+@media (prefers-reduced-motion: reduce) {
+  .motion-entrance, .motion-reveal { opacity: 1 !important; transform: none !important; }
+  .mobile-navigation nav a { animation: none !important; }
 }

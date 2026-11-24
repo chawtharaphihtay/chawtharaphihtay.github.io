@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { useState } from "react";
 import { projects, type Project } from "@/content/data";
@@ -10,15 +10,21 @@ import { SectionHeading } from "./SectionHeading";
 
 function ProjectRow({ project, index }: { project: Project; index: number }) {
   const [open, setOpen] = useState(false);
+  const reduceMotion = useReducedMotion();
+  const headingId = `${project.id}-heading`;
+  const panelId = `${project.id}-panel`;
   const num = String(index + 1).padStart(2, "0");
 
   return (
     <Reveal>
-      <div className="border-t border-line py-10 sm:py-12">
+      <div id={project.id} className="border-t border-line py-10 sm:py-12">
+        <h3>
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
+          id={headingId}
           aria-expanded={open}
+          aria-controls={panelId}
           className="group grid w-full grid-cols-1 items-baseline gap-4 text-left sm:grid-cols-12 sm:gap-6"
         >
           <span className="font-mono text-sm text-ink-soft sm:col-span-1">
@@ -41,14 +47,20 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
             />
           </span>
         </button>
+        </h3>
 
         <motion.div
+          id={panelId}
+          role="region"
+          aria-labelledby={headingId}
+          aria-hidden={!open}
+          inert={!open}
           initial={false}
           animate={{
             height: open ? "auto" : 0,
             opacity: open ? 1 : 0,
           }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: reduceMotion ? 0 : 0.45, ease: [0.22, 1, 0.36, 1] }}
           className="overflow-hidden"
         >
           <div className="grid grid-cols-1 gap-8 pt-8 sm:grid-cols-12 sm:pt-10">
@@ -121,8 +133,8 @@ export function SelectedWork() {
       <div className="container-edit">
         <SectionHeading
           eyebrow="Selected Work"
-          title="Products I've built end-to-end."
-          description="A few of the web and mobile products I've shipped — from first line of code through production deployment."
+          title="Selected web and mobile work."
+          description="A selection of projects, the problems they address, and the implementation decisions behind them."
         />
         <div className="mt-14 border-b border-line">
           {projects.map((project, i) => (

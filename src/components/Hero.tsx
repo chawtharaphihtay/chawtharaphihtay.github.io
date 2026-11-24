@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, type Variants } from "framer-motion";
+import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { personal } from "@/content/data";
 import { Avatar } from "./Avatar";
@@ -24,6 +24,7 @@ const item: Variants = {
 };
 
 export function Hero() {
+  const reduceMotion = useReducedMotion();
   return (
     <section
       id="top"
@@ -32,35 +33,35 @@ export function Hero() {
       <div className="container-edit">
         <motion.div
           variants={container}
-          initial="hidden"
+          initial={reduceMotion ? false : "hidden"}
           animate="show"
           className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:items-center"
         >
           <div className="lg:col-span-7">
             <motion.p
-              variants={item}
-              className="font-mono text-xs uppercase tracking-[0.2em] text-accent mb-6"
+              variants={reduceMotion ? undefined : item}
+              className="motion-entrance font-mono text-xs uppercase tracking-[0.2em] text-accent mb-6"
             >
               {personal.role} — {personal.location}
             </motion.p>
 
             <motion.h1
-              variants={item}
-              className="font-display text-[13vw] leading-[0.94] tracking-tight sm:text-[7.5vw] lg:text-[5vw] text-balance"
+              variants={reduceMotion ? undefined : item}
+              className="motion-entrance font-display text-[13vw] leading-[0.94] tracking-tight sm:text-[7.5vw] lg:text-[5vw] text-balance"
             >
               {personal.name}
             </motion.h1>
 
             <motion.p
-              variants={item}
-              className="mt-8 max-w-xl text-lg leading-relaxed text-ink-soft sm:text-xl"
+              variants={reduceMotion ? undefined : item}
+              className="motion-entrance mt-8 max-w-xl text-lg leading-relaxed text-ink-soft sm:text-xl"
             >
               {personal.heroStatement}
             </motion.p>
 
             <motion.div
-              variants={item}
-              className="mt-10 flex flex-wrap items-center gap-4"
+              variants={reduceMotion ? undefined : item}
+              className="motion-entrance mt-10 flex flex-wrap items-center gap-4"
             >
               <a
                 href="#work"
@@ -75,9 +76,10 @@ export function Hero() {
               <a
                 href={personal.resumeUrl}
                 target="_blank"
+                rel="noreferrer"
                 className="group inline-flex items-center gap-2 rounded-full border border-line-strong px-6 py-3 font-mono text-xs uppercase tracking-wide transition-colors hover:border-ink"
               >
-                Download résumé
+                View résumé
                 <ArrowUpRight
                   size={14}
                   className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
@@ -86,7 +88,7 @@ export function Hero() {
             </motion.div>
           </div>
 
-          <motion.div variants={item} className="lg:col-span-5">
+          <motion.div variants={reduceMotion ? undefined : item} className="motion-entrance lg:col-span-5">
             <Avatar />
           </motion.div>
         </motion.div>
